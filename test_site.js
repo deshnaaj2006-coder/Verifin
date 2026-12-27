@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict");
+const {canonical,destination}=require("./docs/main");
+const link="https://www.instagram.com/reel/Dgpw3g-NhnQ/";
+assert.equal(canonical(link+"?igsh=tracking"),link);
+assert.equal(canonical("https://instagram.com.evil.test/reel/Dgpw3g-NhnQ/"),"");
+assert.equal(canonical("https://instagram.com/finwisor_wealth/"),"");
+assert.throws(()=>destination(link,""));
+assert.throws(()=>destination(link,"javascript:alert(1)"));
+assert.equal(destination(link,"https://example.org").searchParams.get("reel"),link);
+console.log("6 frontend assertions passed");
